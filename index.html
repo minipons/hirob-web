@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HiroB — Back-Loaded Horn Speaker</title>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e8e4df;
+      --muted: #7a7672;
+      --accent: #c8a96e;
+      --accent-dim: #8a7249;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Georgia', serif;
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--text); }
+
+    /* ─── Nav ───────────────────────────────────────────── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.1rem; font-weight: bold; letter-spacing: 0.08em; }
+    .logo span { color: var(--accent); }
+
+    /* ─── Hero ───────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: normal;
+      letter-spacing: 0.15em;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero .tagline {
+      color: var(--muted);
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .hero-meta span { color: var(--accent-dim); }
+
+    /* ─── Sections ─────────────────────────────────────── */
+    section { padding: 4rem 3rem; }
+    section + section { border-top: 1px solid var(--border); }
+
+    h2 {
+      font-size: 0.75rem;
+      font-weight: normal;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    /* ─── SPL Plot ──────────────────────────────────────── */
+    .plot-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .plot-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .plot-caption {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── Specs ─────────────────────────────────────────── */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .spec-item {
+      background: var(--surface);
+      padding: 1.25rem 1.5rem;
+    }
+    .spec-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .spec-value {
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .spec-value small {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ─── Horn Geometry ─────────────────────────────────── */
+    .geometry-desc {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ─── Folded Diagram ───────────────────────────────── */
+    .diagram-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .diagram-wrap img { width: 100%; height: auto; display: block; }
+
+    /* ─── Footer ────────────────────────────────────────── */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Nav ───────────────────────────────────────────────── -->
+  <nav>
+    <div class="logo">Hiro<span>B</span></div>
+    <div><a href="https://github.com/minipons/pyhorn">pyhorn</a> / acoustic simulation</div>
+  </nav>
+
+  <!-- ─── Hero ─────────────────────────────────────────────── -->
+  <div class="hero">
+    <h1>HIRO<em>B</em></h1>
+    <p class="tagline">Back-Loaded Horn Speaker — Fostex FE166NV2</p>
+    <div class="hero-meta">
+      <div>10× expansion <span>·</span> 1.43 m acoustic path</div>
+      <div>4.7 L rear chamber <span>·</span> 32 mm MDF cabinet</div>
+      <div>Hyperbolic flare (T = 0.70)</div>
+    </div>
+  </div>
+
+  <!-- ─── Frequency Response ────────────────────────────────── -->
+  <section>
+    <h2>Frequency Response</h2>
+    <div class="plot-wrap">
+      <img src="spl_overlay_comparison.png" alt="HiroB frequency response — horn SPL vs direct radiator vs infinite baffle">
+      <p class="plot-caption">
+        Blue: horn-loaded SPL &nbsp;·&nbsp; Orange: direct radiator &nbsp;·&nbsp; Red dotted: infinite baffle reference
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── Key Specifications ───────────────────────────────── -->
+  <section>
+    <h2>Specifications</h2>
+    <div class="specs-grid">
+      <div class="spec-item">
+        <div class="spec-label">Driver</div>
+        <div class="spec-value">Fostex FE166NV2</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Throat area</div>
+        <div class="spec-value">80 cm²</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Mouth area</div>
+        <div class="spec-value">800 cm² <small>(10× expansion)</small></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Acoustic path</div>
+        <div class="spec-value">1.43 m</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Flare type</div>
+        <div class="spec-value">Hyperbolic <small>(T = 0.70)</small></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Cutoff frequency</div>
+        <div class="spec-value">~49 Hz <small>(fc)</small></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Rear chamber</div>
+        <div class="spec-value">4.7 L <small>lined sealed</small></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Cabinet</div>
+        <div class="spec-value">H780 × W288 × D385 mm <small>32 mm MDF</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Horn Geometry ─────────────────────────────────────── -->
+  <section>
+    <h2>Horn Geometry</h2>
+    <p class="geometry-desc">
+      Single hyperbolic section, straight throat to mouth.
+      Circular cross-section expanding from 80 cm² to 800 cm²
+      over 1.43 m — giving a 10:1 area ratio.
+    </p>
+    <div class="specs-grid">
+      <div class="spec-item">
+        <div class="spec-label">Profile</div>
+        <div class="spec-value">Hyperbolic</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">T parameter</div>
+        <div class="spec-value">0.70</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Segments</div>
+        <div class="spec-value">200 <small>(TMM discretisation)</small></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Path length</div>
+        <div class="spec-value">1.43 m</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Folded Layout ─────────────────────────────────────── -->
+  <section>
+    <h2>Folded Layout</h2>
+    <div class="diagram-wrap">
+      <img src="pyhorn_fold__tall_blh_opt_conical__simple.png" alt="HiroB folded horn 2D layout">
+      <p class="plot-caption">pyhorn 2D folded schematic — stepped expansion from throat to mouth</p>
+    </div>
+  </section>
+
+  <!-- ─── Design Notes ──────────────────────────────────────── -->
+  <section>
+    <h2>Design Notes</h2>
+    <div class="specs-grid">
+      <div class="spec-item">
+        <div class="spec-label">Rear chamber fill</div>
+        <div class="spec-value">4 cm mineral wool <small>(fr = 2000 Rayls/m)</small></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Coupling</div>
+        <div class="spec-value">Direct driver-to-horn <small>(no throat chamber)</small></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Driver Sd</div>
+        <div class="spec-value">132.7 cm²</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Voltage</div>
+        <div class="spec-value">2.83 V <small>(0 dBV ref)</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────── -->
+  <footer>
+    <div>
+      Designed with <a href="https://github.com/minipons/pyhorn">pyhorn</a> —
+      Python acoustic horn simulator
+    </div>
+    <div>pyhorn on <a href="https://github.com/minipons/pyhorn">GitHub</a></div>
+  </footer>
+
+</body>
+</html>
